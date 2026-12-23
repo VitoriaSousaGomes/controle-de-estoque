@@ -1,0 +1,278 @@
+:root {
+    --cor-primaria: #172B45;
+    --cor-destaque: #C6A45B;
+    --cor-fundo: #F3F4F6;
+    --cor-superficie: #FFFFFF;
+    --cor-texto: #252B35;
+    --cor-texto-secundario: #747D89;
+    --cor-borda: #E1E5EA;
+    --cor-sucesso: #DCEFE4;
+    --cor-alerta: #FFF1D6;
+    --cor-perigo: #FCE4E4;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    min-height: 100vh;
+}
+
+main {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 40px;
+}
+
+section h1 {
+    color: var(--cor-primaria);
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+section .subtitulo {
+    color: var(--cor-texto-secundario);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+    margin-bottom: 10px;
+}
+
+.indicadores {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-top: 10px;
+}
+
+.produtos-cadastrados,
+.unidades-estoque,
+.valor-estoque,
+.estoque-baixo {
+    background-color: var(--cor-superficie);
+    padding: 20px;
+    border: 1px solid var(--cor-borda);
+    border-radius: 12px;
+}
+
+.produtos-cadastrados h2,
+.unidades-estoque h2,
+.valor-estoque h2,
+.estoque-baixo h2 {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--cor-texto-secundario);
+    margin-bottom: 12px;
+}
+
+.produtos-cadastrados p,
+.unidades-estoque p,
+.valor-estoque p,
+.estoque-baixo p {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--cor-primaria);
+}
+
+.area-principal {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 24px;
+    margin-top: 30px;
+    align-items: start;
+}
+
+.cadastro-produtos,
+.lista-produtos,
+.entrada-estoque,
+.saida-estoque {
+    background-color: var(--cor-superficie);
+    padding: 24px;
+    border: 1px solid var(--cor-borda);
+    border-radius: 12px;
+}
+
+.cadastro-produtos h2,
+.lista-produtos h2,
+.entrada-estoque h2,
+.saida-estoque h2 {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--cor-primaria);
+    margin-bottom: 20px;
+}
+.cadastro-produtos input,
+.entrada-estoque input,
+.saida-estoque input,
+.cadastro-produtos select,
+.entrada-estoque select,
+.saida-estoque select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--cor-borda);
+    border-radius: 8px;
+    font-size: 14px;
+    background-color: var(--cor-superficie);
+    margin-bottom: 15px;
+}
+
+.cadastro-produtos label,
+.lista-produtos label,
+.entrada-estoque label,
+.saida-estoque label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--cor-texto);
+    margin-bottom: 6px;
+}
+
+button {
+    background-color: var(--cor-primaria);
+    color: white;
+    border-radius: 10px;
+    padding: 10px;
+    width: 100%;
+    border: none;
+    transition: background-color 0.3s ease;
+    cursor: pointer;
+}
+
+.cadastro-produtos button:hover {
+    background-color: var(--cor-destaque);
+}
+
+.entrada-estoque button,
+.saida-estoque button {
+    background-color: var(--cor-primaria);
+    color: white;
+}
+
+.entrada-estoque button:hover {
+    background-color: green;
+    color: white;
+}
+
+.saida-estoque button:hover {
+    background-color: rgb(208, 25, 25);
+    color: white;
+}
+
+.lista-produtos input,
+.lista-produtos select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--cor-borda);
+    border-radius: 8px;
+    font-size: 14px;
+    background-color: var(--cor-superficie);
+    margin-bottom: 15px;
+}
+
+.lista-itens {
+    max-height: 270px;
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: auto;
+}
+
+.lista-itens table {
+    min-width: 500px;
+}
+
+.lista-itens p {
+    padding: 20px;
+    border: 2px dashed var(--cor-borda);
+    text-align: center;
+    background-color: var(--cor-fundo);
+    border-radius: 10px;
+    color: var(--cor-texto-secundario);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+th,
+td {
+    padding: 8px;
+    border: 1px solid var(--cor-borda);
+}
+
+.btn-editar,
+.btn-excluir {
+    font-size: 14px;
+    font-weight: 600;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.btn-editar {
+    background-color: var(--cor-alerta);
+    color: var(--cor-primaria);
+    margin-bottom: 8px;
+}
+
+.btn-editar:hover {
+    background-color: var(--cor-destaque);
+    color: var(--cor-alerta);
+}
+
+.btn-excluir {
+    background-color: var(--cor-perigo);
+    color: var(--cor-texto);
+}
+
+.btn-excluir:hover {
+    background-color: #e33636;
+    color: var(--cor-alerta);
+}
+
+.movimentacoes-estoque {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+    margin-top: 30px;
+}
+
+
+@media (max-width: 480px) {
+    .indicadores {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+@media (max-width: 768px) {
+
+    main {
+        padding: 20px;
+    }
+
+    section h1,
+    section .subtitulo {
+        text-align: center;
+    }
+
+    .indicadores {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .area-principal {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .movimentacoes-estoque {
+        grid-template-columns: 1fr;
+    }
+}
